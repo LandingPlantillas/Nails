@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxNails – Manicura & Nail Art en Concepción</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #FAF7F4;
+      --nude: #E8DDD4;
+      --nude-dark: #C9B8AA;
+      --taupe: #A08070;
+      --brown: #5C3D2E;
+      --black: #1A1210;
+      --white: #FFFFFF;
+      --accent: #C9A07A;
+      --promo: #8B3A3A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--nude-dark); border-radius: 2px; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 5%;
+      background: rgba(250,247,244,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--nude);
+      transition: all 0.3s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--brown);
+      text-decoration: none;
+    }
+
+    .nav-logo span { font-style: italic; color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    .nav-cta {
+      background: var(--brown);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      letter-spacing: 0.15em !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--black) !important; color: var(--white) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--brown);
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      padding-top: 80px;
+    }
+
+    .hero > * {
+      min-height: 600px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5% 6rem 8%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--taupe);
+      max-width: 380px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--brown);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { background: var(--black); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--nude-dark);
+      color: var(--brown);
+      padding: 0.9rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--brown); background: var(--nude); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--nude);
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-top: 0.3rem;
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--nude);
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .hero-img-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+      height: 100%;
+    }
+
+    .hero-img-cell {
+      background: var(--nude-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-img-cell::after {
+      content: '✦';
+      position: absolute;
+      font-size: 1.2rem;
+      color: var(--nude);
+      opacity: 0.5;
+    }
+
+    .hero-badge-float {
+      position: absolute;
+      bottom: 2rem;
+      left: 1rem;
+      background: var(--white);
+      padding: 1.2rem 1.5rem;
+      border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(92,61,46,0.12);
+      z-index: 2;
+    }
+
+    .float-rating {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .float-stars { color: var(--accent); font-size: 0.8rem; letter-spacing: 2px; margin: 0.2rem 0; }
+
+    .float-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    /* PROMO BANNER */
+    .promo-banner {
+      background: var(--promo);
+      color: var(--white);
+      text-align: center;
+      padding: 1rem 5%;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .promo-banner strong { font-weight: 500; }
+
+    .promo-banner a {
+      color: var(--white);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 1rem;
+    }
+
+    /* SECTION COMMONS */
+    section { padding: 6rem 8%; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--accent); }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--taupe);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 500px;
+    }
+
+    /* SERVICIOS */
+    #servicios { background: var(--white); }
+
+    .servicios-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--nude);
+    }
+
+    .servicio-card {
+      background: var(--white);
+      padding: 2.5rem 2rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+
+    .servicio-card:hover { background: var(--cream); }
+
+    .servicio-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .servicio-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+
+    .servicio-desc {
+      font-size: 0.82rem;
+      color: var(--taupe);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .servicio-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--black);
+    }
+
+    .servicio-price span {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+      margin-left: 0.3rem;
+    }
+
+    /* PROMOCIONES */
+    #promociones {
+      background: var(--brown);
+      color: var(--white);
+    }
+
+    #promociones .section-label { color: var(--nude-dark); }
+    #promociones .section-label::before { background: var(--nude-dark); }
+    #promociones .section-title { color: var(--white); }
+    #promociones .section-sub { color: var(--nude-dark); }
+
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .promo-card {
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 2rem;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .promo-card:hover { border-color: rgba(255,255,255,0.4); }
+
+    .promo-tag {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    .promo-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .promo-desc {
+      font-size: 0.82rem;
+      color: var(--nude-dark);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .promo-price-old {
+      font-size: 0.8rem;
+      color: var(--nude-dark);
+      text-decoration: line-through;
+      margin-bottom: 0.2rem;
+    }
+
+    .promo-price-new {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--accent);
+    }
+
+    /* GALERÍA */
+    #galeria { background: var(--cream); }
+
+    .galeria-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 6px;
+    }
+
+    .galeria-item {
+      background: var(--nude);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--taupe);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .galeria-item:hover { opacity: 0.85; }
+    .galeria-item:nth-child(1) { grid-column: span 2; }
+    .galeria-item:nth-child(5) { grid-column: span 2; }
+
+    .galeria-item::after {
+      content: '✦';
+      position: absolute;
+      font-size: 1.5rem;
+      color: var(--nude-dark);
+    }
+
+    /* ANTES Y DESPUÉS */
+    #antes-despues { background: var(--white); }
+
+    .ad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .ad-card {
+      border: 1px solid var(--nude);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .ad-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 200px;
+    }
+
+    .ad-before, .ad-after {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .ad-before {
+      background: var(--nude);
+      color: var(--taupe);
+    }
+
+    .ad-after {
+      background: var(--nude-dark);
+      color: var(--white);
+    }
+
+    .ad-label {
+      position: absolute;
+      bottom: 0.6rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.8);
+      color: var(--brown);
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .ad-info {
+      padding: 1.2rem 1.5rem;
+    }
+
+    .ad-service {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--brown);
+      margin-bottom: 0.3rem;
+    }
+
+    .ad-time {
+      font-size: 0.7rem;
+      color: var(--taupe);
+      letter-spacing: 0.1em;
+    }
+
+    /* RESEÑAS */
+    #resenas { background: var(--cream); }
+
+    .resenas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .resena-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 4px;
+      border: 1px solid var(--nude);
+    }
+
+    .resena-stars {
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .resena-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--black);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .resena-autor {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .resena-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--nude);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--taupe);
+      font-weight: 500;
+    }
+
+    .resena-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--brown);
+    }
+
+    .resena-date {
+      font-size: 0.7rem;
+      color: var(--taupe);
+    }
+
+    /* UBICACIÓN */
+    #ubicacion { background: var(--white); }
+
+    .ubicacion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+
+    .ubicacion-info { }
+
+    .info-item {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--cream);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      color: var(--black);
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .mapa-placeholder {
+      background: var(--nude);
+      border-radius: 4px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mapa-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(200,184,170,0.2) 20px,
+        rgba(200,184,170,0.2) 21px
+      );
+    }
+
+    /* CTA FINAL */
+    .cta-section {
+      background: var(--cream);
+      padding: 6rem 8%;
+      text-align: center;
+      border-top: 1px solid var(--nude);
+    }
+
+    .cta-section .section-label { justify-content: center; }
+    .cta-section .section-label::before { display: none; }
+    .cta-section .section-label::after {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .cta-section .section-title { text-align: center; }
+
+    .cta-section .section-sub {
+      text-align: center;
+      margin: 0 auto 2.5rem;
+    }
+
+    .cta-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      color: var(--nude-dark);
+      padding: 3rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--white);
+    }
+
+    .footer-logo span { font-style: italic; color: var(--accent); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--taupe);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--nude-dark); }
+
+    /* WHATSAPP FLOTANTE */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 0.8rem 1.4rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.45);
+    }
+
+    .wa-float svg { width: 18px; height: 18px; fill: white; flex-shrink: 0; }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 5%; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: var(--cream);
+        padding: 2rem 5%;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--nude);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left { padding: 5rem 5% 3rem; }
+
+      .hero-right {
+        height: 280px;
+      }
+
+      .hero-badge-float { left: 1rem; bottom: 1rem; }
+
+      section { padding: 4rem 5%; }
+
+      .servicios-grid { grid-template-columns: 1fr 1fr; }
+      .servicios-header { flex-direction: column; align-items: flex-start; }
+
+      .galeria-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 160px);
+      }
+
+      .galeria-item:nth-child(1),
+      .galeria-item:nth-child(5) { grid-column: span 1; }
+
+      .ubicacion-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      footer { flex-direction: column; text-align: center; }
+
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+
+      .cta-btns { flex-direction: column; align-items: center; }
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    🌸 <strong>Mayo:</strong> 20% off en manicura + pedicura combinadas &nbsp;|&nbsp;
+    <a href="#promociones">Ver promociones</a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Lux<span>Nails</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#promociones">Promociones</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="https://wa.me/56912345678?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20LuxNails" target="_blank" class="nav-cta">Agendar</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-left fade-in">
+      <div class="hero-badge">Desde 2018 en Concepción</div>
+      <h1 class="hero-title">
+        Uñas que<br>
+        <em>hablan</em> por ti.
+      </h1>
+      <p class="hero-desc">
+        Manicura, pedicura y nail art de autor. Diseños únicos creados con productos premium para que tus manos cuenten tu historia.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20agendar%20una%20cita" target="_blank" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar por WhatsApp
+        </a>
+        <a href="#servicios" class="btn-secondary">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">+800</div>
+          <div class="stat-label">Clientas felices</div>
+        </div>
+        <div>
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Calificación</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-grid">
+        <div class="hero-img-cell">Foto uñas</div>
+        <div class="hero-img-cell">Foto uñas</div>
+        <div class="hero-img-cell">Foto uñas</div>
+        <div class="hero-img-cell">Foto uñas</div>
+      </div>
+      <div class="hero-badge-float">
+        <div class="float-rating">4.9/5</div>
+        <div class="float-stars">★★★★★</div>
+        <div class="float-label">+300 reseñas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="servicios-header">
+      <div>
+        <div class="section-label">Lo que hacemos</div>
+        <h2 class="section-title">Nuestros <em>servicios</em></h2>
+        <p class="section-sub">Cada servicio está pensado para realzar tu belleza con técnicas modernas y productos de alta calidad.</p>
+      </div>
+      <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20saber%20m%C3%A1s%20sobre%20los%20servicios" target="_blank" class="btn-primary">Consultar por WhatsApp</a>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">💅</span>
+        <div class="servicio-name">Manicura Clásica</div>
+        <p class="servicio-desc">Limpieza, forma y esmaltado tradicional. Incluye hidratación de cutículas y acabado perfecto.</p>
+        <div class="servicio-price">$8.000 <span>CLP</span></div>
+      </div>
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">✨</span>
+        <div class="servicio-name">Semipermanente</div>
+        <p class="servicio-desc">Duración de 3 a 4 semanas. Sin daño a la uña natural. Más de 80 colores disponibles.</p>
+        <div class="servicio-price">$15.000 <span>CLP</span></div>
+      </div>
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">💎</span>
+        <div class="servicio-name">Uñas en Gel</div>
+        <p class="servicio-desc">Extensiones naturales o esculpidas. Diseño personalizado con durabilidad de hasta 6 semanas.</p>
+        <div class="servicio-price">$22.000 <span>CLP</span></div>
+      </div>
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">🎨</span>
+        <div class="servicio-name">Nail Art</div>
+        <p class="servicio-desc">Diseños únicos: flores, geometría, degradados, pedrería y más. Cada uña una obra de arte.</p>
+        <div class="servicio-price">$5.000 <span>CLP</span></div>
+      </div>
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">🌸</span>
+        <div class="servicio-name">Pedicura Spa</div>
+        <p class="servicio-desc">Baño de sales, exfoliación, masaje relajante y esmaltado. Un momento solo para ti.</p>
+        <div class="servicio-price">$18.000 <span>CLP</span></div>
+      </div>
+      <div class="servicio-card fade-in">
+        <span class="servicio-icon">🤝</span>
+        <div class="servicio-name">Pack Novias</div>
+        <p class="servicio-desc">Manicura + pedicura + nail art especial para tu día más importante. Coordinamos con tu vestido.</p>
+        <div class="servicio-price">$45.000 <span>CLP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOCIONES -->
+  <section id="promociones">
+    <div class="section-label">Ofertas del mes</div>
+    <h2 class="section-title">Promociones <em>especiales</em></h2>
+    <p class="section-sub">Solo por tiempo limitado. Agenda por WhatsApp y menciona la promoción.</p>
+    <div class="promos-grid">
+      <div class="promo-card fade-in">
+        <div class="promo-tag">Más popular</div>
+        <div class="promo-title">Combo Completo</div>
+        <p class="promo-desc">Manicura semipermanente + Pedicura clásica + Hidratación de manos. Todo incluido.</p>
+        <div class="promo-price-old">$28.000 CLP</div>
+        <div class="promo-price-new">$22.000 <small style="font-size:1rem;color:var(--nude-dark)">CLP</small></div>
+      </div>
+      <div class="promo-card fade-in">
+        <div class="promo-tag">Nuevo</div>
+        <div class="promo-title">Primera Vez</div>
+        <p class="promo-desc">20% de descuento en tu primer servicio. Válido para clientas nuevas con cita agendada por WhatsApp.</p>
+        <div class="promo-price-old">Precio normal</div>
+        <div class="promo-price-new">–20% <small style="font-size:1rem;color:var(--nude-dark)">dto</small></div>
+      </div>
+      <div class="promo-card fade-in">
+        <div class="promo-tag">Grupal</div>
+        <div class="promo-title">Trae a tu amiga</div>
+        <p class="promo-desc">Vienen 2 o más amigas juntas y ambas obtienen un 15% de descuento en cualquier servicio.</p>
+        <div class="promo-price-old">Precio individual</div>
+        <div class="promo-price-new">–15% <small style="font-size:1rem;color:var(--nude-dark)">c/u</small></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20aprovechar%20una%20promoci%C3%B3n" target="_blank" class="btn-primary" style="background:var(--accent);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Aprovechar oferta
+      </a>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="galeria-header">
+      <div>
+        <div class="section-label">Nuestro trabajo</div>
+        <h2 class="section-title">La <em>galería</em></h2>
+        <p class="section-sub">Cada diseño es único. Aquí algunos trabajos recientes de nuestro estudio.</p>
+      </div>
+      <a href="https://wa.me/56912345678?text=Hola!%20Vi%20la%20galería%20y%20quiero%20un%20diseño%20similar" target="_blank" class="btn-secondary">Quiero este diseño</a>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item">Foto destacada</div>
+      <div class="galeria-item">Nail art</div>
+      <div class="galeria-item">Semipermanente</div>
+      <div class="galeria-item">Gel</div>
+      <div class="galeria-item">Foto destacada</div>
+      <div class="galeria-item">Pedicura</div>
+    </div>
+  </section>
+
+  <!-- ANTES Y DESPUÉS -->
+  <section id="antes-despues">
+    <div class="section-label">Transformaciones</div>
+    <h2 class="section-title">Antes & <em>Después</em></h2>
+    <p class="section-sub">Resultados reales de nuestras clientas. Desliza para ver la diferencia.</p>
+    <div class="ad-grid">
+      <div class="ad-card fade-in">
+        <div class="ad-images">
+          <div class="ad-before">
+            Antes
+            <div class="ad-label">Antes</div>
+          </div>
+          <div class="ad-after">
+            Después
+            <div class="ad-label">Después</div>
+          </div>
+        </div>
+        <div class="ad-info">
+          <div class="ad-service">Uñas en Gel + Nail Art</div>
+          <div class="ad-time">Duración: 90 minutos</div>
+        </div>
+      </div>
+      <div class="ad-card fade-in">
+        <div class="ad-images">
+          <div class="ad-before">
+            Antes
+            <div class="ad-label">Antes</div>
+          </div>
+          <div class="ad-after">
+            Después
+            <div class="ad-label">Después</div>
+          </div>
+        </div>
+        <div class="ad-info">
+          <div class="ad-service">Semipermanente + Decoración</div>
+          <div class="ad-time">Duración: 60 minutos</div>
+        </div>
+      </div>
+      <div class="ad-card fade-in">
+        <div class="ad-images">
+          <div class="ad-before">
+            Antes
+            <div class="ad-label">Antes</div>
+          </div>
+          <div class="ad-after">
+            Después
+            <div class="ad-label">Después</div>
+          </div>
+        </div>
+        <div class="ad-info">
+          <div class="ad-service">Pedicura Spa Completa</div>
+          <div class="ad-time">Duración: 75 minutos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section id="resenas">
+    <div class="section-label">Lo que dicen</div>
+    <h2 class="section-title">Reseñas de <em>clientas</em></h2>
+    <p class="section-sub">Más de 300 reseñas de 5 estrellas en Google. Estas son solo algunas.</p>
+    <div class="resenas-grid">
+      <div class="resena-card fade-in">
+        <div class="resena-stars">★★★★★</div>
+        <p class="resena-text">"Las mejores uñas que me han hecho en Concepción. El diseño quedó exactamente como lo pedí y duró más de 4 semanas. ¡Volveré siempre!"</p>
+        <div class="resena-autor">
+          <div class="resena-avatar">CR</div>
+          <div>
+            <div class="resena-name">Camila Rojas</div>
+            <div class="resena-date">Hace 2 semanas · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="resena-card fade-in">
+        <div class="resena-stars">★★★★★</div>
+        <p class="resena-text">"Fui por el pack de novia y quedé encantada. Super profesionales y el nail art fue espectacular. Todas mis amigas preguntaron dónde me hice las uñas."</p>
+        <div class="resena-autor">
+          <div class="resena-avatar">VP</div>
+          <div>
+            <div class="resena-name">Valentina Pérez</div>
+            <div class="resena-date">Hace 1 mes · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="resena-card fade-in">
+        <div class="resena-stars">★★★★★</div>
+        <p class="resena-text">"El lugar es hermoso, limpio y se nota que usan productos de calidad. La atención es súper personalizada. Ya agendé para la próxima semana."</p>
+        <div class="resena-autor">
+          <div class="resena-avatar">MS</div>
+          <div>
+            <div class="resena-name">Martina Silva</div>
+            <div class="resena-date">Hace 3 semanas · Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="ubicacion">
+    <div class="section-label">Dónde estamos</div>
+    <h2 class="section-title">Visítanos en <em>Concepción</em></h2>
+    <div class="ubicacion-grid">
+      <div class="ubicacion-info">
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Dirección</div>
+            <div class="info-value">Barros Arana 123, Piso 2<br>Concepción, Región del Biobío</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div>
+            <div class="info-label">Horarios</div>
+            <div class="info-value">Lun – Vie: 10:00 – 20:00<br>Sábado: 10:00 – 18:00<br>Domingo: Solo con reserva</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div>
+            <div class="info-label">WhatsApp</div>
+            <div class="info-value">+56 9 1234 5678</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📸</div>
+          <div>
+            <div class="info-label">Instagram</div>
+            <div class="info-value">@luxnails.conce</div>
+          </div>
+        </div>
+        <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20agendar%20una%20cita" target="_blank" class="btn-primary" style="margin-top:0.5rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar ahora
+        </a>
+      </div>
+      <div class="mapa-placeholder">Mapa – Reemplazar con Google Maps embed</div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-section">
+    <div class="section-label">¿Lista para tu cita?</div>
+    <h2 class="section-title">Agenda tu sesión <em>hoy</em></h2>
+    <p class="section-sub">Cupos limitados cada semana. Escríbenos por WhatsApp y te confirmamos en minutos.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20LuxNails" target="_blank" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar por WhatsApp
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver todos los servicios</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Lux<span>Nails</span></div>
+    <ul class="footer-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 LuxNails · Concepción, Chile</div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20agendar%20una%20cita%20en%20LuxNails" target="_blank" class="wa-float">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Agendar cita
+  </a>
+
+  <script>
+    // NAV HAMBURGER
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // FADE IN ON SCROLL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // NAV SCROLL SHADOW
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.boxShadow =
+        window.scrollY > 20 ? '0 2px 20px rgba(92,61,46,0.08)' : 'none';
+    });
+  </script>
+
+</body>
+</html>
